@@ -1,0 +1,46 @@
+{
+  "name": "modelpod-agent-plugins",
+  "description": "ModelPod plugins for AI assistants: photoreal images, 4K video, 480p Draft-to-1080p renders, voiceovers, talking avatars, saved characters, and brand kits through the ModelPod MCP server.",
+  "version": "0.1.0",
+  "owner": {
+    "name": "ModelPod",
+    "url": "https://www.modelpod.ai"
+  },
+  "plugins": [
+    {
+      "name": "modelpod",
+      "source": "./modelpod",
+      "description": "AI creative studio inside your conversation: 14 multimodal tools for photoreal images, RGBA transparent assets, 4K video, 480p Draft-to-1080p promotion, multilingual voiceovers, talking avatars, saved Characters, and Brand Kits through one ModelPod account. Estimates credits before high-cost runs; failed jobs are refunded automatically. After installing, run /mcp and sign in to ModelPod.",
+      "version": "0.1.0",
+      "author": {
+        "name": "ModelPod",
+        "url": "https://www.modelpod.ai"
+      },
+      "homepage": "https://www.modelpod.ai",
+      "repository": "https://github.com/modelpod/agent-plugins",
+      "license": "Apache-2.0",
+      "keywords": [
+        "modelpod",
+        "ai-image-generator",
+        "ai-video-generator",
+        "image-generation",
+        "image-editing",
+        "video-generation",
+        "talking-avatar",
+        "voiceover",
+        "text-to-image",
+        "text-to-video",
+        "image-to-video",
+        "brand-kit",
+        "consistent-character",
+        "transparent-png",
+        "seedance",
+        "kling",
+        "nano-banana",
+        "seedream",
+        "mcp"
+      ],
+      "category": "creative"
+    }
+  ]
+}

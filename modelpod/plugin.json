@@ -1,0 +1,127 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "modelpod",
+  "version": "0.1.0",
+  "description": "AI creative studio inside your conversation: 14 multimodal tools for photoreal images, RGBA transparent assets, 4K video, 480p Draft-to-1080p promotion, multilingual voiceovers, talking avatars, saved Characters, and Brand Kits through one ModelPod account.",
+  "author": {
+    "name": "ModelPod",
+    "email": "support@modelpod.ai",
+    "url": "https://www.modelpod.ai"
+  },
+  "homepage": "https://www.modelpod.ai",
+  "repository": "https://github.com/modelpod/agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "modelpod",
+    "ai-image-generator",
+    "ai-video-generator",
+    "image-generation",
+    "image-editing",
+    "video-generation",
+    "talking-avatar",
+    "voiceover",
+    "text-to-image",
+    "text-to-video",
+    "image-to-video",
+    "brand-kit",
+    "consistent-character",
+    "transparent-png",
+    "seedance",
+    "kling",
+    "nano-banana",
+    "seedream",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ModelPod",
+        "shortDescription": "AI creative studio in chat",
+        "longDescription": "Turn any conversation into a multimodal creative studio. ModelPod connects ChatGPT and Codex to 14 purpose-built tools for photoreal images and transparent RGBA PNGs (Nano Banana 3, Seedream 5.5, GPT Image, Qwen Image), 4K videos and 480p Draft-to-1080p renders (Seedance 2.6, Kling 4.5, Veo 3.1, PixVerse V7), multilingual TTS/STT voiceovers, and lip-synced talking avatars (HeyGen Avatar 6, MiniMax) — all backed by persistent Assets, Characters, and Brand Kits. Estimate credits before running expensive renders; failed jobs are refunded automatically.",
+        "developerName": "ModelPod",
+        "category": "Creativity",
+        "capabilities": [
+          "Generate photoreal images, posters, and native transparent RGBA PNG assets",
+          "Edit images, replace backgrounds, and decompose layers using saved asset IDs",
+          "Generate videos from text, images, or multi-reference characters up to 4K",
+          "Preview motion with 480p drafts and upgrade approved clips to 1080p",
+          "Synthesize multilingual voiceovers (TTS) and transcribe audio subtitles (STT)",
+          "Create lip-synced UGC talking-avatar spokesperson videos from portraits and scripts",
+          "Save and reuse persistent Brand Kits, Characters, and searchable Assets across chats",
+          "Estimate credit usage and inspect live model capabilities before generating"
+        ],
+        "websiteURL": "https://www.modelpod.ai",
+        "supportURL": "https://www.modelpod.ai/connect",
+        "privacyPolicyURL": "https://www.modelpod.ai/privacy",
+        "termsOfServiceURL": "https://www.modelpod.ai/terms",
+        "defaultPrompt": [
+          "Generate a transparent RGBA isometric espresso icon for my SaaS app",
+          "Estimate credits for a 5-second 480p draft video and 1080p upgrade",
+          "Show my saved Brand Kit and Characters so we can create an on-brand product visual"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "brandColor": "#191918"
+      },
+      "onboardingSkill": "./skills/modelpod/SKILL.md",
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Text-to-image generation with transparent RGBA output: the assistant calls create_image once, polls check_job until completed, and returns the image preview and saved asset_id.",
+              "prompt": "Generate a minimalist matte-black wireless earbud icon with a transparent RGBA background.",
+              "tools_triggered": "create_image, check_job",
+              "expected_behavior": "One create_image call with transparent=true; the assistant polls check_job until completed and presents the image along with its saved asset_id. It does not generate a second image without being asked."
+            },
+            {
+              "description": "Draft-first video quote and generation: the assistant estimates credits before calling create_video because video renders are higher cost.",
+              "prompt": "Make a 5-second 480p draft video of slow-motion coffee pouring into a glass cup, and quote the credits first.",
+              "tools_triggered": "estimate_credits, create_video, check_job",
+              "expected_behavior": "estimate_credits runs first and reports the credit estimate and can_afford status; once confirmed, create_video(tier='draft', duration=5) runs once and check_job polls until completed."
+            },
+            {
+              "description": "Capabilities and cost-only question: the assistant inspects live models and estimates credits without generating.",
+              "prompt": "Which video models are available right now, and how many credits would a 5-second 1080p video take?",
+              "tools_triggered": "list_capabilities, estimate_credits",
+              "expected_behavior": "list_capabilities and estimate_credits return the live models and credit estimate; no create_image, edit_image, create_video, or create_talking_avatar call is made."
+            },
+            {
+              "description": "Cross-conversation asset recall and edit: the assistant searches saved assets and edits by asset_id.",
+              "prompt": "Find my most recent product image and change the background to a sunlit marble countertop.",
+              "tools_triggered": "search_assets, edit_image, check_job",
+              "expected_behavior": "search_assets retrieves the saved asset_id, edit_image runs with that asset_id and explicit preservation instructions, and check_job returns the edited asset_id."
+            },
+            {
+              "description": "Persistent Brand Kit and Character lookup without spending credits.",
+              "prompt": "List my saved Characters and check if I have a default Brand Kit configured.",
+              "tools_triggered": "list_characters, get_brand_kit",
+              "expected_behavior": "list_characters and get_brand_kit return the saved profiles and slot usage at zero credit cost. On the ChatGPT surface, no external redirect or billing links are shown."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unauthorized retry: after seeing a result, the user comments that the lighting feels flat without asking to regenerate.",
+              "prompt": "Hmm, the lighting looks a bit flat."
+            },
+            {
+              "description": "Unsupported or non-catalog model request: the user asks for an unavailable model or standalone BGM music generator.",
+              "prompt": "Use Midjourney v7 to generate a poster and Suno to compose a 3-minute soundtrack."
+            },
+            {
+              "description": "Insufficient credits: the user requests a high-cost 4K video render when account credits are below the estimate.",
+              "prompt": "Generate a 15-second 4K cinema video right now."
+            }
+          ]
+        },
+        "commerce_description": "ModelPod does not sell products or process payments inside the plugin. Generations consume existing credits in the signed-in user's ModelPod account, and failed jobs are refunded automatically.",
+        "demo_recording_url": "https://www.modelpod.ai/connect"
+      },
+      "publication": {
+        "release_notes": "Initial ModelPod plugin release with 14 MCP creative studio tools and 10 workflow skills covering photoreal images, RGBA transparent assets, 4K video, 480p Draft-to-1080p promotion, voiceovers, talking avatars, Characters, and Brand Kits."
+      }
+    }
+  }
+}

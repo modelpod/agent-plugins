@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "modelpod",
+  "displayName": "ModelPod",
+  "version": "0.1.0",
+  "description": "Generate and edit photoreal images, transparent RGBA assets, 4K videos, talking avatars, and voiceovers with saved Characters and Brand Kits through one ModelPod account.",
+  "author": {
+    "name": "ModelPod",
+    "email": "support@modelpod.ai"
+  },
+  "homepage": "https://www.modelpod.ai",
+  "repository": "https://github.com/modelpod/agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "modelpod",
+    "ai-image-generator",
+    "ai-video-generator",
+    "image-generation",
+    "video-generation",
+    "talking-avatar",
+    "voiceover",
+    "brand-kit",
+    "mcp"
+  ],
+  "category": "productivity",
+  "tags": [
+    "creative-media",
+    "images",
+    "video",
+    "audio",
+    "avatars",
+    "mcp"
+  ],
+  "icon": "./assets/logo.png",
+  "mcpServers": "./mcp.json"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "modelpod",
+  "name": "ModelPod",
+  "description": "Generate and edit photoreal images, transparent RGBA assets, 4K videos, talking avatars, and voiceovers with saved Characters and Brand Kits through one ModelPod account.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "mcpServers": {
+    "modelpod": {
+      "transport": "streamable-http",
+      "url": "https://app.modelpod.ai/mcp",
+      "auth": "oauth"
+    }
+  },
+  "skills": [
+    "skills/modelpod",
+    "skills/ecommerce-product-video-ad",
+    "skills/product-listing-studio",
+    "skills/ugc-talking-ad",
+    "skills/consistent-character-series",
+    "skills/draft-to-cinema-reel",
+    "skills/multilingual-voiceover-storyboard",
+    "skills/transparent-ui-asset-pack",
+    "skills/brand-visual-identity-kit",
+    "skills/product-launch-promo-reel"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "modelpod-agent-plugins",
+  "owner": {
+    "name": "ModelPod",
+    "email": "support@modelpod.ai"
+  },
+  "metadata": {
+    "description": "ModelPod plugins for Grok Bot and Cursor"
+  },
+  "plugins": [
+    {
+      "name": "modelpod",
+      "source": "./modelpod",
+      "description": "Generate and edit photoreal images, transparent RGBA assets, 4K videos, talking avatars, and voiceovers with saved Characters and Brand Kits through one ModelPod account."
+    }
+  ]
+}

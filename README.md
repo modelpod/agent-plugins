@@ -10,7 +10,7 @@ This repository is a **plugin marketplace**: it holds the multi-host manifests a
 
 ```bash
 claude plugin marketplace add modelpod/agent-plugins
-claude plugin install modelpod@modelpod-agent-plugins
+claude plugin install modelpod@modelpod
 ```
 
 Then run `/mcp`, select **modelpod**, and sign in with the browser.
@@ -27,7 +27,7 @@ Add a custom connector with the URL `https://app.modelpod.ai/mcp/chatgpt` (Setti
 
 ```bash
 codex plugin marketplace add modelpod/agent-plugins
-codex plugin add modelpod@modelpod-agent-plugins
+codex plugin add modelpod@modelpod
 ```
 
 Or register the server directly:

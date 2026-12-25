@@ -1,5 +1,5 @@
 {
-  "name": "modelpod-agent-plugins",
+  "name": "modelpod",
   "description": "ModelPod plugins for AI assistants: photoreal images, 4K video, 480p Draft-to-1080p renders, voiceovers, talking avatars, saved characters, and brand kits through the ModelPod MCP server.",
   "version": "0.1.0",
   "owner": {
